@@ -1,0 +1,46 @@
+% ==========================================================
+% preamble.tex -- packages and macros, loaded by main.tex
+% ==========================================================
+
+% ---------- Packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{environ}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{hyperref}
+
+\usepackage[authoryear,round]{natbib}
+\usepackage{bibentry}  % full references inline (Sources appendix)
+\usepackage{usebib}    % read the annote field from references.bib
+\newbibfield{annote}
+\bibinput{references}
+
+\onehalfspacing
+
+% ---------- Outline notes ----------
+% Worksheet prompts and planning notes go in a grey "outline" box.
+% Toggle with \showoutlinetrue / \showoutlinefalse in main.tex.
+\newif\ifshowoutline
+\showoutlinetrue
+
+\newtcolorbox{outlinebox}{%
+  enhanced, breakable,
+  colback=gray!12, frame hidden, boxrule=0pt, sharp corners,
+  grow to left by=8mm, grow to right by=8mm,
+  left=4mm, right=4mm, top=2mm, bottom=2mm,
+  before skip=8pt, after skip=10pt,
+  fontupper=\small\setstretch{1.1},
+}
+\NewEnviron{outline}{\ifshowoutline\begin{outlinebox}\BODY\end{outlinebox}\fi}
+
+% One entry in the Sources appendix: full reference + annotation from the .bib
+\newcommand{\sourceentry}[1]{%
+  \nocite{#1}%
+  \par{\raggedright\noindent\hangindent=1.5em\bibentry{#1}\par}
+  \nopagebreak\smallskip
+  {\leftskip=1.5em\noindent\lowercase{\usebibentry{#1}}{annote}\par}% usebib stores keys in lowercase
+  \medskip}

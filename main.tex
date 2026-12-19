@@ -1,19 +1,12 @@
 \documentclass[12pt,a4paper]{report}
 
-% ---------- Packages ----------
-\usepackage[margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{amsmath,amssymb}
-\usepackage{setspace}
-\usepackage{hyperref}
-\usepackage{booktabs}
+\input{preamble}
 
-\usepackage[authoryear,round]{natbib}
-
-\onehalfspacing
+% Outline boxes: \showoutlinetrue while drafting, \showoutlinefalse for submission.
+\showoutlinetrue
 
 % ---------- Thesis Info ----------
-\newcommand{\thesistitle}{Your Thesis Title}
+\newcommand{\thesistitle}{The design, implementation, and ongoing evaluation of a dedicated website for computer science students to collect past-paper resources}
 \newcommand{\authorname}{Candidate Number}
 \newcommand{\degree}{Doctor of Philosophy}
 \newcommand{\department}{Department of Example Studies}
@@ -21,6 +14,7 @@
 \newcommand{\submissiondate}{September 2026}
 
 \begin{document}
+\nobibliography*
 
 % ---------- Title Page ----------
 \begin{titlepage}
@@ -49,7 +43,9 @@
 \pagenumbering{roman}
 
 \chapter*{Abstract}
-Write your abstract here.
+\begin{outline}
+Write a short summary of your project, including your main question and conclusions.
+\end{outline}
 
 \chapter*{Acknowledgements}
 Write your acknowledgements here.
@@ -61,20 +57,27 @@ Write your acknowledgements here.
 \pagenumbering{arabic}
 
 \chapter{Introduction}
-% Introduce the problem, motivation, and contributions.
+\begin{outline}
+Background Statement / Issues / Thesis Statement / Scope.
 
-A student-built website can provide a more organised and accessible way for A-Level Computer Science students to find and use past-paper resources through chapter-based navigation and keyword searching. However, its effectiveness depends on usability, copyright compliance and regular maintenance. 
+\textbf{Thesis Statement:} Clearly state your position or argument in relation to the issues discussed.
+Introduce the problem, motivation, and contributions.
+\end{outline}
+
+A student-built website can provide a more organised and accessible way for A-Level Computer Science students to find and use past-paper resources through chapter-based navigation and keyword searching. However, its effectiveness depends on usability, copyright compliance and regular maintenance.
 
 
 \section{Motivation}
+\begin{outline}
 Why does this problem matter?
+\end{outline}
 
 \section{Project Aim and Objectives}
 
 \section{Market Gaps}
-Several websites already provide Cambridge International AS \& A Level Computer Science (9618) past papers and their official mark schemes. Some platforms also offer topic-based questions and additional practice resources. For example, Cambridge International provides official examination materials, while websites such as BeforeExams and Dynamic Papers offer other revision resources. Therefore, the main problem is not the complete absence of online resources, but how students can access and organise different types of practice materials effectively.
+Several websites already provide Cambridge International AS \& A Level Computer Science (9618) past papers and their official mark schemes. Some platforms also offer topic-based questions and additional practice resources. For example, Cambridge International provides official examination materials \citep{cambridge9618}, while websites such as BeforeExams \citep{beforeexams9618} and Dynamic Papers \citep{dynamicpapers9618} offer other revision resources. Therefore, the main problem is not the complete absence of online resources, but how students can access and organise different types of practice materials effectively.
 
-However, my questionnaire results suggest that students still have specific preferences regarding how these resources should be organised and accessed. In my survey of 30 students, 73.33% preferred questions to be organised by knowledge points and paper years, while 53.33% wanted keyword searching to help them find questions. Furthermore, 90% considered answers and explanations important when practising questions. These findings suggest that convenient navigation and access to answers are important aspects of a useful practice website.
+However, my questionnaire results suggest that students still have specific preferences regarding how these resources should be organised and accessed. In my survey of 30 students, 73.33\% preferred questions to be organised by knowledge points and paper years, while 53.33\% wanted keyword searching to help them find questions. Furthermore, 90\% considered answers and explanations important when practising questions. These findings suggest that convenient navigation and access to answers are important aspects of a useful practice website.
 
 Based on these findings, my project aims to develop a dedicated Computer Science practice website containing three main sections: Past-paper Questions, Multiple-choice Questions and Answers. The past-paper section will provide official examination questions with their corresponding mark schemes. The multiple-choice section will contain additional practice questions based on the Cambridge 9618 syllabus and topics covered in previous examinations. These questions will have their own answers, which will be clearly identified as supplementary practice answers rather than official Cambridge mark schemes.
 
@@ -160,18 +163,24 @@ An alternative would be Flask, which is a simpler and more flexible framework. H
 
 \section{Introduction}
 
-% What is the background of your research project?
-% Signpost for the reader what is going to be included in the writing.  
-% Is there a specific area/theme or aspect that you are going to focus on?
+\begin{outline}
+What is the background of your research project?
+Signpost for the reader what is going to be included in the writing.
+Is there a specific area/theme or aspect that you are going to focus on?
+\end{outline}
+
+Many computer science students keep past papers in different folders, chat groups and revision websites. This can make revision materials hard to find and compare. A dedicated website could bring these resources together, but it must be easy to use, legal and regularly updated. This project therefore examines whether a student-built website can help computer science students organise and find past papers more effectively. It focuses only on computer science resources and does not aim to replace official exam websites.
 
 This chapter reviews existing research and resources related to the development of educational websites and Computer Science practice platforms. It examines three main areas: the organisation and accessibility of online learning resources, the strengths and weaknesses of existing past-paper platforms, and the web development technologies relevant to this project.
 
 The reviewed literature will help evaluate existing approaches, identify useful website features and understand the advantages and limitations of different development technologies. These findings will provide a basis for evaluating the design choices made during the development of the website.
 
 \section{Definitions}
-% Discuss and define what you mean by the terms you cover in your research project?
-% Draw on literature to define your terms.  
-% State clearly what definition you are using.
+\begin{outline}
+Discuss and define what you mean by the terms you cover in your research project.
+Draw on literature to define your terms.
+State clearly what definition you are using.
+\end{outline}
 
 \begin{itemize}
     \item \textbf{MOOC}: Massive Open Online Course, an online course that is available to a large number of learners.
@@ -183,13 +192,17 @@ The reviewed literature will help evaluate existing approaches, identify useful 
 
 
 \section{Strengths and weaknesses of existing approaches}
-% I will research existing online learning and past-paper websites for computer science students, and I will look at how they work, plus their strengths and weaknesses.
-% Examine how existing online learning platforms organise learning materials. 
-% Kizilcec et al. (2013): Different patterns of learner engagement in online courses. 
-% Greenhow (2022): Use this research to explore existing approaches to online learning and their strengths and weaknesses. 
-% Krugel and Hubwieser (2020): The importance of course structure, exercises and feedback. 
-% Compare the findings and consider their relevance to website design. 
-% Consider how these findings could influence the organisation and usability of my website. 
+\begin{outline}
+I will research existing online learning and past-paper websites for computer science students, and I will look at how they work, plus their strengths and weaknesses.
+\begin{itemize}
+    \item Examine how existing online learning platforms organise learning materials.
+    \item \citet{kizilcec2013deconstructing}: different patterns of learner engagement in online courses.
+    \item \citet{greenhow2022foundations}: use this research to explore existing approaches to online learning and their strengths and weaknesses.
+    \item \citet{krugel2020web}: the importance of course structure, exercises and feedback.
+    \item Compare the findings and consider their relevance to website design.
+    \item Consider how these findings could influence the organisation and usability of my website.
+\end{itemize}
+\end{outline}
 
 Research on learning techniques suggests that practice testing can be an effective way to support learning. \citet{dunlosky2013improving} identify practice testing as one of the most useful learning techniques. This suggests that a website containing practice questions could help students review and remember what they have learned.
 
@@ -198,9 +211,9 @@ Feedback is also important in the learning process. \citet{nicol2006formative} e
 However, the choice of question format also needs consideration. \citet{vanwijk2024battle} compared multiple-choice questions with very short-answer questions and found no significant difference in knowledge retention between the two formats. This suggests that multiple-choice questions can be a practical option for online self-testing. However, their study focused on health science students rather than Computer Science students, so the findings may not apply directly to this project.
 
 
-% Case studies: 
+% Case studies:
 % \begin{itemize}
-% \item \href{https//drfrost.org/}{Dr Frost Maths.}
+% \item \href{https://drfrost.org/}{Dr Frost Maths.}
 % \item \href{https://revisionworld.com/gcse-revision/ict/past-papers/ocr-gcse-computer-science-past-papers}{Random website}
 % \item \href{https://www.physicsandmathstutor.com/past-papers/gcse-computer-science/}{Physics and maths tutor}
 % \end{itemize}
@@ -212,122 +225,121 @@ However, the choice of question format also needs consideration. \citet{vanwijk2
 %     \item good comparison for 2nd paper \cite{kizilcec2013deconstructing}
 % \end{itemize}
 
-% Historically it has been observed that MOOCs have very low completion rates, both \cite{krugel2020web} and \cite{kizilcec2013deconstructing} agree. However, these papers both identify different reasons for why this is the case. For example, 
+% Historically it has been observed that MOOCs have very low completion rates, both \cite{krugel2020web} and \cite{kizilcec2013deconstructing} agree. However, these papers both identify different reasons for why this is the case. For example,
 
 
 \section{Web-development Paradigms and Core Design Principles}
-% I will investigate web-development paradigms, looking at topics like; accessibility, responsive design, progressive enhancement, performance optimization, security, usability, maintainability; and search engine optimization.
-% 1. Investigate important web-development and design principles. 
-% 2. Panda et al. (2023): Explore web-development principles and design approaches. 
-% 3. Focus on: 
-% ·Accessibility 
-% ·Responsive design 
-% ·Usability 
-% ·Performance optimisation 
-% ·Maintainability 
-% 4. Identify the most relevant principles and explain how they could improve my website. 
+\begin{outline}
+I will investigate web-development paradigms, looking at topics like accessibility, responsive design, progressive enhancement, performance optimisation, security, usability, maintainability and search engine optimisation.
+\begin{enumerate}
+    \item Investigate important web-development and design principles.
+    \item \citet{panda2023web}: explore web-development principles and design approaches.
+    \item Focus on: accessibility; responsive design; usability; performance optimisation; maintainability.
+    \item Identify the most relevant principles and explain how they could improve my website.
+\end{enumerate}
+Structure: a quick intro to the section focused on frameworks, then a quick discussion of design principles.
+\end{outline}
 
-% Quick intro to section focused on frameworks.
 Frameworks for web development have grown throughout the last 30 years, starting with xxx in the 90s and reaching its final stages now with a wide variety of options for users to pick from.
-
-% Quick discussion design principles.
-
-%
-
-%
 
 Useful work in this direction includes the work by:
 \begin{itemize}
-    \item \cite{panda2023web},
-    \item 
+    \item \citet{panda2023web},
+    \item
 \end{itemize}
 
 \textbf{Sources:}
 \begin{itemize}
-    \item 
+    \item
 \end{itemize}
 
 
 \section{Analysing technologies for web-development}
-% Then, I will investigate suitable web development technologies, for example HTML, and Python with related frameworks, so I can decide how these various tools perform in the different web-development paradigms.
+\begin{outline}
+Then, I will investigate suitable web development technologies, for example HTML, and Python with related frameworks, so I can decide how these various tools perform in the different web-development paradigms.
 
-% Overview of the section. Include the different aspects you want to compare them along (UI, Ease of use for creating the website, the flexibility, 
-
-% 
-% 1. Investigate different technologies used in web development. 
-% 2. Ghrimire (2020): Use this research to compare web-development technologies and approaches. 
-% 3. Focus on: 
-%    · HTML, CSS and JavaScript for front-end development. 
-%    · Django for possible back-end development. 
-%    · Static websites compared with websites using a back-end system. 
-% 4. Compare their advantages and limitations. 
-%     Identify the most suitable technologies for the first version of my website and explain why. 
+Overview of the section. Include the different aspects you want to compare them along (UI, ease of use for creating the website, the flexibility, \dots).
+\begin{enumerate}
+    \item Investigate different technologies used in web development.
+    \item \citet{ghimire2020comparative}: use this research to compare web-development technologies and approaches.
+    \item Focus on:
+    \begin{itemize}
+        \item HTML, CSS and JavaScript for front-end development;
+        \item Django for possible back-end development;
+        \item static websites compared with websites using a back-end system.
+    \end{itemize}
+    \item Compare their advantages and limitations.
+    \item Identify the most suitable technologies for the first version of my website and explain why.
+\end{enumerate}
+\end{outline}
 
 \textbf{Sources:}
 \begin{itemize}
-    \item \cite{ghimire2020comparative},
-    \item 
+    \item \citet{ghimire2020comparative},
+    \item
 \end{itemize}
 
 
 \section{Copyright issues}
-% Investigate copyright issues related to collecting and displaying past-paper resources.
-
-% Consider the risk of copyright infringement when uploading past papers and discuss this with the tutor.
-
-% Research what permissions, acknowledgements or restrictions may apply before including past papers or mark schemes on the website. Do not assume that educational or non-commercial use automatically allows materials to be reproduced.
-
-% Consider maintenance issues, such as checking links, correcting resource information and keeping the website's content up to date.
-
-% Explain how copyright and maintenance could affect the long-term usefulness and reliability of the website.
-
-% Note: The current PAL records a copyright concern and a discussion with the tutor, but it does not yet record specific maintenance actions or problems. The maintenance discussion therefore needs further research and evidence from later development.
-
- 
-
+\begin{outline}
+\begin{itemize}
+    \item Investigate copyright issues related to collecting and displaying past-paper resources.
+    \item Consider the risk of copyright infringement when uploading past papers and discuss this with the tutor.
+    \item Research what permissions, acknowledgements or restrictions may apply before including past papers or mark schemes on the website. Do not assume that educational or non-commercial use automatically allows materials to be reproduced.
+    \item Consider maintenance issues, such as checking links, correcting resource information and keeping the website's content up to date.
+    \item Explain how copyright and maintenance could affect the long-term usefulness and reliability of the website.
+\end{itemize}
+\textbf{Note:} The current PAL records a copyright concern and a discussion with the tutor, but it does not yet record specific maintenance actions or problems. The maintenance discussion therefore needs further research and evidence from later development.
+\end{outline}
 
 There are a number of difficult copyright issues we must consider.
 
 \begin{itemize}
-    \item \href{Edexcel}{https://qualifications.pearson.com/en/support/support-topics/exams/past-papers/pearson-copyright-policy.html
-    }
-    \item \href{AQA}{https://www.aqa.org.uk/about-us/who-we-are/our-standards/copyright-and-intellectual-property-policy}
+    \item \href{https://qualifications.pearson.com/en/support/support-topics/exams/past-papers/pearson-copyright-policy.html}{Edexcel (Pearson) copyright policy}
+    \item \href{https://www.aqa.org.uk/about-us/who-we-are/our-standards/copyright-and-intellectual-property-policy}{AQA copyright and intellectual property policy}
 \end{itemize}
 
-\textbf{Edexcel allows reproduction for intranets and microsites provided it is not publically accessible.}
+\textbf{Edexcel allows reproduction for intranets and microsites provided it is not publicly accessible.}
 So this would have to be for logged in users only.
 
 \emph{Any new questions you generate you will have copyright of.}
-\section{Conclusion} 
-% Summarise the main points from the literature review: existing online learning approaches, web-design principles, development technologies, and copyright and maintenance issues.
 
-% Compare the evidence from the sources and explain which ideas are most relevant to the proposed website.
-
-% Give a reasoned answer to the research question based on the literature reviewed, while recognising the limitations of the evidence.
-
-% Explain how the research informs the design and development choices for the website.
-
-% Note: The final conclusion about whether the website is successful must be written after development and testing, using actual results rather than predictions.
+\section{Conclusion}
+\begin{outline}
+\begin{itemize}
+    \item Summarise the main points from the literature review: existing online learning approaches, web-design principles, development technologies, and copyright and maintenance issues.
+    \item Compare the evidence from the sources and explain which ideas are most relevant to the proposed website.
+    \item Give a reasoned answer to the research question based on the literature reviewed, while recognising the limitations of the evidence.
+    \item Explain how the research informs the design and development choices for the website.
+\end{itemize}
+\textbf{Note:} The final conclusion about whether the website is successful must be written after development and testing, using actual results rather than predictions.
+\end{outline}
 
 \chapter{Methodology}
 
 \section{Questionnaires}
 
-% Overview of why questionaires are important and what you can achieve with them.
+\begin{outline}
+Overview of why questionnaires are important and what you can achieve with them.
 
-% Different approaches to questionnaire design (contrast some things from the two sources).
+Different approaches to questionnaire design (contrast some things from the two sources).
+\end{outline}
 
 \textbf{Sources:}
 \begin{itemize}
-    \item \cite{Taherdoost_2022}
-    \item \cite{brace2018questionnaire}
+    \item \citet{taherdoost2022}
+    \item \citet{brace2018questionnaire}
 \end{itemize}
 
 \subsection{Questionnaire Design}
 The questionnaire was designed to understand the needs and preferences of Computer Science students when using a past paper revision website. Three academic studies were considered when developing the questionnaire.
-Bernuy and Harrington (2020) examined student surveys in Computer Science education. They found that similar topics were often investigated using different question wording and response scales, making results difficult to compare. They also highlighted the importance of using clear and consistent questions. Following this idea, I designed my questions around specific aspects of my website, such as its visual design, question organisation, search methods and useful features. This helped keep the questionnaire focused on my project aims.
-Dorn and Tew (2015) developed and validated the Computing Attitudes Survey (CAS). Their research demonstrated the importance of checking whether survey questions measure what the researchers intend to investigate. Although my questionnaire was not designed to measure students' attitudes, I applied this general principle by making sure that each question was related to a specific website requirement. For example, Questions 2 and 3 investigated students' preferences for organising and finding questions, while Question 6 asked which website features they would find most useful.
-Asgari et al. (2024) investigated students' perspectives on digital tools in programming courses. Their questionnaire combined multiple-choice and open-text questions to collect both quantitative and qualitative data. I adopted a similar approach by using single-choice questions, a multiple-choice question and an open-ended question. Questions 1–7 provided structured responses that could be counted and compared, while Question 8 allowed students to suggest additional improvements in their own words. This helped me collect both measurable results and individual opinions.
+
+\citet{bernuy2020asking} examined student surveys in Computer Science education. They found that similar topics were often investigated using different question wording and response scales, making results difficult to compare. They also highlighted the importance of using clear and consistent questions. Following this idea, I designed my questions around specific aspects of my website, such as its visual design, question organisation, search methods and useful features. This helped keep the questionnaire focused on my project aims.
+
+\citet{dorn2015empirical} developed and validated the Computing Attitudes Survey (CAS). Their research demonstrated the importance of checking whether survey questions measure what the researchers intend to investigate. Although my questionnaire was not designed to measure students' attitudes, I applied this general principle by making sure that each question was related to a specific website requirement. For example, Questions 2 and 3 investigated students' preferences for organising and finding questions, while Question 6 asked which website features they would find most useful.
+
+\citet{asgari2024students} investigated students' perspectives on digital tools in programming courses. Their questionnaire combined multiple-choice and open-text questions to collect both quantitative and qualitative data. I adopted a similar approach by using single-choice questions, a multiple-choice question and an open-ended question. Questions 1--7 provided structured responses that could be counted and compared, while Question 8 allowed students to suggest additional improvements in their own words. This helped me collect both measurable results and individual opinions.
+
 However, one limitation of my questionnaire was that I did not conduct a pilot test before distributing it. As a result, I did not have an opportunity to identify potentially unclear questions or missing answer options through initial feedback. Although I received 30 valid responses, the absence of pilot testing may have affected the quality of some responses. In future research, I would ask a small group of students to complete the questionnaire first and use their feedback to improve it before formal distribution.
 
 
@@ -340,7 +352,7 @@ Questions:
     \item What kind of UI?
     \item Separation between past papers and practice?
     \item What they think is good/bad about existing websites?
-    \item 
+    \item
 \end{itemize}
 
 \section{Interviews}
@@ -349,11 +361,11 @@ Questions:
 
 To prepare for the interviews, I reviewed three studies related to Computer Science education and students' use of learning resources.
 
-Muller et al. (2020) \cite{muller2020} explored how novice programming students searched for information when completing homework. The researchers conducted semi-structured interviews with 14 CS1 students and used a think-aloud approach to understand their actions and decisions. This study helped me consider asking students where they usually find past-paper questions and what difficulties they experience when searching for information.
+\citet{muller2020} explored how novice programming students searched for information when completing homework. The researchers conducted semi-structured interviews with 14 CS1 students and used a think-aloud approach to understand their actions and decisions. This study helped me consider asking students where they usually find past-paper questions and what difficulties they experience when searching for information.
 
-Zahn et al. (2024) \cite{zahn2024} investigated students' experiences with help-seeking resources in a CS2 course through interviews at three different points during a semester. The study showed that some resources helped students understand assignments and solve problems, while others did not fully meet their needs. This encouraged me to ask students whether their current past-paper resources are useful and what improvements they would like to see.
+\citet{zahn2024} investigated students' experiences with help-seeking resources in a CS2 course through interviews at three different points during a semester. The study showed that some resources helped students understand assignments and solve problems, while others did not fully meet their needs. This encouraged me to ask students whether their current past-paper resources are useful and what improvements they would like to see.
 
-Wong-Aitken et al. (2022) \cite{wongaitken2022}  studied how students in an introductory programming course discover, select and assess web-based learning resources. This research is particularly relevant to my project because my website aims to help students find and select suitable Computer Science past-paper questions. It influenced me to include questions about how students choose relevant questions and decide whether a learning resource is useful.
+\citet{wongaitken2022} studied how students in an introductory programming course discover, select and assess web-based learning resources. This research is particularly relevant to my project because my website aims to help students find and select suitable Computer Science past-paper questions. It influenced me to include questions about how students choose relevant questions and decide whether a learning resource is useful.
 
 Overall, these studies helped me identify three main areas for my interviews: finding learning resources, evaluating their usefulness and selecting suitable questions. I used these areas as a basis for preparing my interview questions.
 
@@ -362,7 +374,7 @@ Overall, these studies helped me identify three main areas for my interviews: fi
 
 I chose semi-structured interviews because they provide a balance between prepared questions and flexibility. I can follow a set of planned questions while also asking follow-up questions based on students' answers. This allows me to collect more detailed information about their experiences and opinions.
 
-According to Joy et al. (2007) \cite{joy2007}, semi-structured interviews allow researchers to decide the main topics in advance while keeping some flexibility in the interview process. This approach is suitable for my project because I want to understand students' current methods of finding and using Computer Science past-paper resources, as well as the difficulties they experience.
+According to \citet{joy2007}, semi-structured interviews allow researchers to decide the main topics in advance while keeping some flexibility in the interview process. This approach is suitable for my project because I want to understand students' current methods of finding and using Computer Science past-paper resources, as well as the difficulties they experience.
 
 The main aim of the interviews is to explore students' needs in more detail and identify possible improvements to my website. The questions will focus on three areas: finding past-paper questions, selecting suitable questions and evaluating existing learning resources.
 
@@ -390,11 +402,63 @@ The following questions were prepared for the semi-structured interviews.
     \item Is there anything else you would like to suggest about improving the way students access past-paper resources?
 \end{enumerate}
 
+\chapter{Development}
+\begin{outline}
+How did you develop your ideas for the artefact/performance?
+What techniques or styles influenced your work?
+
+\textbf{Production}
+\begin{itemize}
+    \item Describe the process of creating your final piece.
+    \item How did your artefact/performance evolve throughout the project?
+\end{itemize}
+Use subheadings and bullet points. Include sources and explain how these sources help answer your question.
+\end{outline}
+
+\section{Researching Existing Past-paper Websites}
+\begin{outline}
+Research existing past-paper websites. (See also Market Gaps and the Strengths and Weaknesses section of the Literature Review.)
+\end{outline}
+
+\section{Developing an Original Layout and Navigation System}
+\begin{outline}
+Develop an original layout and navigation system.
+\end{outline}
+
+\section{Organising Questions by Chapters and Knowledge Points}
+\begin{outline}
+Organise questions using chapters and knowledge points. (See Decision 3.)
+\end{outline}
+
+\section{Adding Keyword Search}
+\begin{outline}
+Add keyword search. (See Decision 5.)
+\end{outline}
+
+\section{Displaying the Source Paper for Each Question}
+\begin{outline}
+Display the source paper for each question.
+\end{outline}
+
+\section{Testing the Website's Main Functions}
+\begin{outline}
+Test the website's main functions.
+\end{outline}
+
 \chapter{Discussion}
+\begin{outline}
 Interpret the results and discuss limitations.
+\end{outline}
 
 \chapter{Conclusion}
+\begin{outline}
 Summarise the thesis and suggest future work.
+\end{outline}
+
+\chapter{Self-evaluation}
+\begin{outline}
+Reflect on how the project went: what went well, what you would do differently, and what you learned (skills, time management, research and development process).
+\end{outline}
 
 % ---------- Bibliography ----------
 \bibliographystyle{plainnat}
@@ -409,5 +473,28 @@ Put supplementary material here.
 \section{Questionnaire}
 
 English translation of the questionnaire.
+
+\chapter{Sources}
+\begin{outline}
+Annotated bibliography. Each annotation is stored in the \texttt{annote} field of its entry in \texttt{references.bib}; add a new \texttt{\textbackslash sourceentry\{key\}} line below for each new source.
+\end{outline}
+
+\sourceentry{asgari2024students}
+\sourceentry{bernuy2020asking}
+\sourceentry{brace2018questionnaire}
+\sourceentry{dorn2015empirical}
+\sourceentry{dunlosky2013improving}
+\sourceentry{ghimire2020comparative}
+\sourceentry{greenhow2022foundations}
+\sourceentry{joy2007}
+\sourceentry{kizilcec2013deconstructing}
+\sourceentry{krugel2020web}
+\sourceentry{muller2020}
+\sourceentry{nicol2006formative}
+\sourceentry{panda2023web}
+\sourceentry{taherdoost2022}
+\sourceentry{vanwijk2024battle}
+\sourceentry{wongaitken2022}
+\sourceentry{zahn2024}
 
 \end{document}
